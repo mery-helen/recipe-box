@@ -1,0 +1,131 @@
+.recipe-list-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.list-title {
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.list-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.list-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 0.4rem;
+}
+
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.list-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+}
+
+.list-item.active {
+  background: var(--primary-light);
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+.item-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Difficulty Badge ─────────────────────── */
+.difficulty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2rem;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+
+.list-item:hover .difficulty-badge {
+  transform: scale(1.05);
+}
+
+.badge--easy {
+  background: hsl(142, 70%, 90%);
+  color: hsl(142, 60%, 28%);
+  border: 1px solid hsl(142, 60%, 78%);
+}
+
+.badge--medium {
+  background: hsl(38, 95%, 90%);
+  color: hsl(38, 80%, 30%);
+  border: 1px solid hsl(38, 80%, 75%);
+}
+
+.badge--hard {
+  background: hsl(260, 80%, 93%);
+  color: hsl(260, 60%, 40%);
+  border: 1px solid hsl(260, 60%, 78%);
+}
+
+.badge--unknown {
+  background: hsl(0, 0%, 92%);
+  color: hsl(0, 0%, 40%);
+  border: 1px solid hsl(0, 0%, 80%);
+}
+/* ─────────────────────────────────────────── */
+
+.list-item.active .item-title {
+  color: var(--primary-color);
+}
+
+.item-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.empty-message {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 2rem;
+}

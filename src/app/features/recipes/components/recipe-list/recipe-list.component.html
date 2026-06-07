@@ -1,0 +1,31 @@
+<div class="recipe-list-container">
+  <h3 class="list-title">Minhas Receitas</h3>
+  <div class="list-group">
+    @for (recipe of recipes(); track recipe.id) {
+
+      <!-- O Pipe é chamado aqui: `recipe.difficulty | difficultyBadge`
+           Ele retorna um objeto {emoji, label, cssClass} que usamos para
+           construir o badge de forma dinâmica. -->
+      @let badge = (recipe.difficulty | difficultyBadge);
+
+      <button 
+        class="list-item" 
+        [class.active]="recipe.id === selectedRecipeId()"
+        (click)="onSelect(recipe)">
+
+        <div class="item-top">
+          <span class="item-title">{{ recipe.title }}</span>
+          <!-- Selo visual de dificuldade gerado pelo Pipe -->
+          <span class="difficulty-badge" [class]="badge.cssClass">
+            {{ badge.emoji }} {{ badge.label }}
+          </span>
+        </div>
+
+        <span class="item-desc">{{ recipe.description }}</span>
+      </button>
+
+    } @empty {
+      <p class="empty-message">Nenhuma receita cadastrada ainda.</p>
+    }
+  </div>
+</div>
